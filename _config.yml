@@ -1,0 +1,6 @@
+title: Ankerplatz
+lang: de
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude: [README.md]
