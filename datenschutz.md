@@ -14,8 +14,8 @@ Ankerplatz speichert alles, was du einträgst, **nur auf deinem iPhone**. Es gib
 
 ## 2. Verantwortlich
 
-[Vor- und Nachname]  
-[Anschrift]  
+Christian Bormann  
+Zeppelinstr. 53a, 58313 Herdecke  
 E-Mail: ankerplatz@logikmonster.com
 
 ## 3. Welche Daten die App verarbeitet – und wo
