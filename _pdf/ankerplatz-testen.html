@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ankerplatz testen</title>
+<!-- Quelle des PDF „Ankerplatz testen“ (#250). Bauen: _pdf/bauen.sh
+     Jede .seite ist eine A4-Seite (794 × 1122 CSS-Pixel). -->
+<link rel="stylesheet" href="gemeinsam.css">
+<style>
+  .seite { width: 794px; height: 1122px; padding: 16mm 17mm 0; } /* A4 */
+  h1 { font-size: 30pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+  h2 { font-size: 17pt; font-weight: 800; letter-spacing: -.01em; margin-bottom: 3.5mm; }
+  h3 { font-size: 11.5pt; font-weight: 700; margin-bottom: 1mm; }
+  p, li { font-size: 10.5pt; line-height: 1.5; }
+  .leise { color: var(--leise); }
+  .klein { font-size: 8.5pt; line-height: 1.45; }
+  a { color: var(--meer); text-decoration: none; font-weight: 600; }
+  .kopf { display: flex; justify-content: space-between; align-items: center; font-size: 9pt; color: var(--leise); margin-bottom: 9mm; }
+  .fuss { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between;
+          font-size: 8pt; color: var(--leise); z-index: 2; }
+
+  /* Seite 1 */
+  .titel { background: var(--meer); color: #fff; margin: -16mm -17mm 0; padding: 14mm 17mm 24mm; position: relative; }
+  .titel .marke { font-size: 13pt; margin-bottom: 10mm; }
+  .titel h1 { color: #fff; font-size: 36pt; }
+  .titel .unter { font-size: 14pt; font-weight: 500; margin-top: 4mm; color: #E4EEF2; max-width: 150mm; line-height: 1.4; }
+  .titel .welle { position: absolute; left: 0; bottom: -1px; width: 100%; }
+  .idee { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; margin-top: 4mm; }
+  .idee p + p { margin-top: 2.5mm; }
+  .hinweis { margin-top: 5mm; padding: 3.5mm 4.5mm; border-left: 1.2mm solid var(--abend); background: var(--flaeche);
+             border-radius: 0 3mm 3mm 0; font-size: 9.5pt; line-height: 1.45; }
+  .daten { margin-top: 7mm; }
+  .daten-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .daten-raster div { background: var(--flaeche); border-radius: 4mm; padding: 3.5mm 4.5mm; display: flex; gap: 3.5mm; }
+  .daten-raster .zeichen { font-size: 15pt; line-height: 1.2; }
+  .daten-raster h3 { margin-bottom: .5mm; }
+  .daten-raster p { font-size: 9.3pt; line-height: 1.42; color: var(--leise); }
+  .daten .klein { margin-top: 3.5mm; }
+
+  /* Seite 2 */
+  .funktionen { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8mm; row-gap: 7mm; }
+  .funktion .handy { width: 41mm; margin: 0 auto 4mm; border-width: 1.2mm; border-radius: 5.5mm; }
+  .funktion h3 { font-size: 11pt; }
+  .funktion p { font-size: 9.2pt; line-height: 1.42; color: var(--leise); }
+
+  /* Seite 3 */
+  .wege { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6mm; }
+  .weg { background: var(--flaeche); border-radius: 5mm; padding: 6mm 6mm 5.5mm; }
+  .weg h3 { font-size: 13pt; margin-bottom: 3mm; }
+  .weg ol { list-style: none; counter-reset: s; }
+  .weg li { counter-increment: s; position: relative; padding-left: 8.5mm; margin-bottom: 2.6mm; font-size: 10pt; line-height: 1.45; }
+  .weg li::before { content: counter(s); position: absolute; left: 0; top: .2mm; width: 5.8mm; height: 5.8mm; border-radius: 50%;
+                    background: var(--meer); color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 5.8mm; }
+  .qr { display: flex; gap: 4.5mm; align-items: center; margin-top: 4mm; padding-top: 4mm; border-top: 1px solid var(--linie); }
+  .qr img { width: 29mm; height: 29mm; flex: none; }
+  .qr p { font-size: 8.8pt; line-height: 1.45; color: var(--leise); }
+  .qr .link { display: block; font-size: 9pt; line-height: 1.4; white-space: nowrap; color: var(--meer); font-weight: 600; }
+  .mail { display: inline-block; margin: .5mm 0; font-weight: 700; color: var(--meer); }
+  .daten-test { margin-top: 4mm; }
+  .zeilen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6mm; margin-top: 8mm; }
+  .krise { background: var(--navy); color: #EEF1F6; border-radius: 5mm; padding: 5.5mm 6mm; }
+  .krise h3 { color: #fff; }
+  .krise p { font-size: 9.5pt; line-height: 1.5; }
+  .krise b { color: #fff; }
+  .krise a { color: #F3C58F; }
+</style>
+</head>
+<body>
+
+<!-- ============================ Seite 1 ============================ -->
+<section class="seite">
+  <div class="titel">
+    <div class="marke"><img src="../assets/icon.png" width="44" height="44" alt=""> Ankerplatz</div>
+    <h1>Ankerplatz testen</h1>
+    <p class="unter">Ein ruhiger Begleiter für deinen Alltag – auf dem iPhone und auf Android. Magst du ihn mit uns ausprobieren?</p>
+    <svg class="welle" viewBox="0 0 800 70" preserveAspectRatio="none" height="22mm">
+      <path d="M0,38 C150,10 300,10 430,32 C560,54 680,54 800,30 L800,70 L0,70 Z" fill="#9DBBC8" opacity=".45"/>
+      <path d="M0,52 C170,30 320,36 460,50 C600,64 700,58 800,46 L800,70 L0,70 Z" fill="#F3F1E7"/>
+    </svg>
+  </div>
+
+  <h2>Die Idee</h2>
+  <div class="idee">
+    <div>
+      <p>Ankerplatz hilft dir, im Alltag gut auf dich zu achten – in wenigen Minuten am Tag.</p>
+      <p>Morgens und abends fragt dich die App kurz, wie es dir geht. Dazu schlägt sie kleine Übungen vor: zum Durchatmen, Entspannen, Bewegen oder gegen das Grübeln.</p>
+    </div>
+    <div>
+      <p>Mit der Zeit siehst du, was dir guttut und wie sich deine Tage entwickeln – ohne Druck und ohne Bewertung.</p>
+      <div class="hinweis">Ankerplatz ist keine Therapie und stellt keine Diagnosen. Die App ersetzt keine ärztliche oder psychotherapeutische Behandlung.</div>
+    </div>
+  </div>
+
+  <div class="daten">
+    <h2>Deine Daten bleiben bei dir</h2>
+    <div class="daten-raster">
+      <div><span class="zeichen">🔑</span><section><h3>Kein Konto</h3><p>Du meldest dich nirgends an. Ankerplatz funktioniert ohne Anmeldung.</p></section></div>
+      <div><span class="zeichen">📱</span><section><h3>Alles auf deinem Handy</h3><p>Was du einträgst, bleibt auf deinem Gerät. Es gibt keinen Server von Ankerplatz – wir sehen deine Einträge nicht.</p></section></div>
+      <div><span class="zeichen">🌿</span><section><h3>Keine Werbung, kein Tracking</h3><p>Keine Anzeigen, keine Analyse-Werkzeuge. Ankerplatz braucht kein Internet.</p></section></div>
+      <div><span class="zeichen">❤️</span><section><h3>Gesundheitsdaten nur lesend</h3><p>Apple Health bzw. Health Connect sind freiwillig. Ankerplatz liest nur, was du erlaubst, und schreibt nichts hinein.</p></section></div>
+      <div><span class="zeichen">💾</span><section><h3>Sicherung nur von dir</h3><p>Eine Sicherungsdatei entsteht nur, wenn du sie selbst exportierst – und du entscheidest, wo sie liegt.</p></section></div>
+      <div><span class="zeichen">🔒</span><section><h3>Freiwillige Zugriffe</h3><p>Kamera, Mikrofon oder Mitteilungen fragt dein Handy vorher ab. Du kannst sie jederzeit wieder ausschalten.</p></section></div>
+    </div>
+    <p class="klein leise">Auf dem iPhone können App-Daten in deinem persönlichen iCloud- oder Computer-Backup landen, wenn du das so eingestellt hast – darauf hat Ankerplatz keinen Zugriff. Auf Android ist die Cloud-Sicherung für Ankerplatz abgeschaltet. Alles Weitere: <a href="https://ankerplatz.logikmonster.com/datenschutz/">ankerplatz.logikmonster.com/datenschutz</a></p>
+  </div>
+
+  <svg class="wellen" viewBox="0 0 800 90" preserveAspectRatio="none" height="15mm">
+    <path d="M0,40 C160,15 320,20 470,40 C610,58 700,50 800,36 L800,90 L0,90 Z" fill="#E3E5CF"/>
+    <path d="M0,62 C180,48 330,54 480,64 C620,74 710,70 800,60 L800,90 L0,90 Z" fill="#D3D9BA"/>
+  </svg>
+  <div class="fuss"><span>Ankerplatz · Testphase</span><span>1 / 3</span></div>
+</section>
+
+<!-- ============================ Seite 2 ============================ -->
+<section class="seite">
+  <div class="kopf"><div class="marke"><img src="../assets/icon.png" width="22" height="22" alt=""> Ankerplatz</div><span>Was die App kann</span></div>
+  <h2>Was die App kann</h2>
+  <div class="funktionen">
+    <div class="funktion">
+      <div class="handy"><img src="bilder/checkin.png" alt=""></div>
+      <h3>Check-in als Gespräch</h3>
+      <p>Morgens und abends ein paar ruhige Fragen, eine nach der anderen – zu Stimmung, Körper und Schlaf.</p>
+    </div>
+    <div class="funktion">
+      <div class="handy"><img src="bilder/heute.png" alt=""></div>
+      <h3>Heute</h3>
+      <p>Zeigt, was jetzt dran ist, wie es dir zuletzt ging und was dir gerade guttun könnte.</p>
+    </div>
+    <div class="funktion">
+      <div class="handy"><img src="bilder/kurs.png" alt=""></div>
+      <h3>Kurs und „Meine Routine“</h3>
+      <p>Übungen in Kapiteln. Was dir gefällt, merkst du dir mit ☆ – es steht dann in „Meine Routine“.</p>
+    </div>
+    <div class="funktion">
+      <div class="handy"><img src="bilder/gezeiten.png" alt=""></div>
+      <h3>Gezeiten</h3>
+      <p>Dein Rückblick: wie sich Selbstwert, Körpergefühl und Stimmung über Wochen bewegen. Tipp auf einen Tag für alle Werte.</p>
+    </div>
+    <div class="funktion">
+      <div class="handy"><img src="bilder/tagesanker.png" alt=""></div>
+      <h3>Festmacher und Tagesanker</h3>
+      <p>Festmacher sind kleine Gewohnheiten, die wiederkehren. Tagesanker nimmst du dir für heute vor. Abhaken genügt.</p>
+    </div>
+    <div class="funktion">
+      <div class="handy"><img src="bilder/uebung.png" alt=""></div>
+      <h3>Übungen mit Stimme</h3>
+      <p>Atmung, Meditation, Entspannung: Eine ruhige Stimme führt dich – du kannst die Augen schließen.</p>
+    </div>
+  </div>
+  <svg class="wellen" viewBox="0 0 800 90" preserveAspectRatio="none" height="16mm">
+    <path d="M0,50 C160,30 320,34 470,50 C610,64 700,58 800,46 L800,90 L0,90 Z" fill="#E3E5CF"/>
+  </svg>
+  <div class="fuss"><span>Bilder aus der Testversion mit Beispieldaten</span><span>2 / 3</span></div>
+</section>
+
+<!-- ============================ Seite 3 ============================ -->
+<section class="seite">
+  <div class="kopf"><div class="marke"><img src="../assets/icon.png" width="22" height="22" alt=""> Ankerplatz</div><span>So machst du mit</span></div>
+  <h2>So machst du mit</h2>
+  <div class="wege">
+    <div class="weg">
+      <h3>iPhone</h3>
+      <ol>
+        <li>Lade die App <b>TestFlight</b> von Apple aus dem App Store. Sie ist kostenlos.</li>
+        <li>Öffne den Link unten – oder scanne den QR-Code mit der Kamera.</li>
+        <li>Tippe auf <b>„Annehmen“</b> und dann auf <b>„Installieren“</b>.</li>
+      </ol>
+      <div class="qr">
+        <img src="qr-testflight.svg" alt="QR-Code zur Testversion für das iPhone">
+        <div>
+          <p>Einladung für das iPhone:</p>
+          <a class="link" href="https://testflight.apple.com/join/7Yk1vM1R">testflight.apple.com/<br>join/7Yk1vM1R</a>
+          <p style="margin-top:2mm">Neue Testversionen kommen dann über TestFlight.</p>
+        </div>
+      </div>
+    </div>
+    <div class="weg">
+      <h3>Android</h3>
+      <ol>
+        <li>Schick die E-Mail-Adresse deines Google-Kontos per E-Mail an<br><a class="mail" href="mailto:ankerplatz@logikmonster.com">ankerplatz@logikmonster.com</a><br>oder per WhatsApp an die Person, von der du diesen Link hast.</li>
+        <li>Wir tragen dich als Tester ein. Dann bekommst du den Link zur Teilnahme.</li>
+        <li>Öffne den Link, melde dich als Tester an und installiere Ankerplatz aus Google Play.</li>
+      </ol>
+      <p class="klein leise daten-test">Deine E-Mail-Adresse nutzen wir nur für die Testerliste bei Google Play.</p>
+    </div>
+  </div>
+  <p class="klein leise" style="margin-top:4mm">In der Testphase zeigen uns TestFlight bzw. Google Play Angaben zu Installation, Gerät und Version, Absturzberichte nur, wenn du zustimmst. Deine Einträge sehen wir nie. Mehr in der Datenschutzerklärung, Abschnitt 6.</p>
+
+  <div class="zeilen">
+    <div>
+      <h2>Deine Rückmeldung</h2>
+      <p>Was gefällt dir, was ist unklar, was fehlt? Jede Rückmeldung hilft – auch eine kurze.</p>
+      <p style="margin-top:2.5mm">In der App unter <b>Einstellungen → Hilfe & Anleitung → „Feedback geben“</b> oder per E-Mail an <a href="mailto:ankerplatz@logikmonster.com">ankerplatz@logikmonster.com</a>.</p>
+      <p style="margin-top:2.5mm" class="leise">Auf dem iPhone geht es auch so: Bildschirmfoto machen und „Beta-Feedback senden“ wählen.</p>
+    </div>
+    <div class="krise">
+      <h3>Wenn es dir nicht gut geht</h3>
+      <p>Ankerplatz ist keine Therapie. Wenn es dir schlecht geht, sprich mit einem Menschen:</p>
+      <p style="margin-top:2mm"><b>TelefonSeelsorge</b> <span style="white-space:nowrap">0800 111 0 111</span> oder <span style="white-space:nowrap">0800 111 0 222</span> – rund um die Uhr, kostenfrei · <a href="https://online.telefonseelsorge.de">online.telefonseelsorge.de</a></p>
+      <p style="margin-top:2mm"><b>Ärztlicher Bereitschaftsdienst</b> <span style="white-space:nowrap">116 117</span> · <span style="white-space:nowrap"><b>Notruf</b> 112</span></p>
+    </div>
+  </div>
+
+  <p style="margin-top:10mm; font-size:12pt; font-weight:600">Danke, dass du dabei bist. ⚓</p>
+  <p class="leise" style="font-size:9.5pt; margin-top:2mm">Hilfe und häufige Fragen: <a href="https://ankerplatz.logikmonster.com/support/">ankerplatz.logikmonster.com/support</a> · Datenschutz: <a href="https://ankerplatz.logikmonster.com/datenschutz/">ankerplatz.logikmonster.com/datenschutz</a></p>
+
+  <svg class="wellen" viewBox="0 0 800 90" preserveAspectRatio="none" height="24mm">
+    <path d="M0,40 C160,15 320,20 470,40 C610,58 700,50 800,36 L800,90 L0,90 Z" fill="#E3E5CF"/>
+    <path d="M0,62 C180,48 330,54 480,64 C620,74 710,70 800,60 L800,90 L0,90 Z" fill="#D3D9BA"/>
+  </svg>
+  <div class="fuss"><span>ankerplatz.logikmonster.com</span><span>3 / 3</span></div>
+</section>
+
+</body>
+</html>
