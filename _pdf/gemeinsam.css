@@ -1,0 +1,51 @@
+/* Gemeinsame Gestaltung für PDF und Instagram-Bilder (#250).
+   Farben aus monsterform (Ankerplatz · Meer, Tageslicht Mittag/Morgen),
+   Schrift Manrope wie in der App. */
+@font-face { font-family: Manrope; font-weight: 400; src: url(schrift/Manrope-Regular.ttf); }
+@font-face { font-family: Manrope; font-weight: 500; src: url(schrift/Manrope-Medium.ttf); }
+@font-face { font-family: Manrope; font-weight: 600; src: url(schrift/Manrope-SemiBold.ttf); }
+@font-face { font-family: Manrope; font-weight: 700; src: url(schrift/Manrope-Bold.ttf); }
+@font-face { font-family: Manrope; font-weight: 800; src: url(schrift/Manrope-ExtraBold.ttf); }
+
+:root {
+  --grund: #F3F1E7;      /* Mittag: Grund */
+  --morgen: #E7EFF3;     /* Morgen: Grund */
+  --flaeche: #FFFFFF;
+  --text: #10212B;
+  --leise: #4A5D68;
+  --linie: #DCD8C8;
+  --meer: #23607A;       /* Akzent Mittag */
+  --meer-hell: #1D6A85;  /* Akzent Morgen */
+  --abend: #E7A25E;      /* Akzent Abend */
+  --zart: #E3E5CF;
+  --zart2: #D3D9BA;
+  --navy: #0D1B33;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--grund); }
+body {
+  font-family: Manrope, -apple-system, sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern";
+}
+
+.seite { position: relative; overflow: hidden; background: var(--grund); }
+
+/* Sanfte Wellen wie im Hintergrund der App. */
+.wellen { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; pointer-events: none; }
+
+/* Handy-Rahmen um einen Screenshot. */
+.handy {
+  display: block;
+  background: #fff;
+  border: 1.6mm solid #1B2530;
+  border-radius: 6.5mm;
+  overflow: hidden;
+  box-shadow: 0 2mm 5mm rgba(16, 33, 43, .16);
+}
+.handy img { display: block; width: 100%; }
+
+.marke { display: flex; align-items: center; gap: 3mm; font-weight: 700; }
+.marke img { border-radius: 22%; }

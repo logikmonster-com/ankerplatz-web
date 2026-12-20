@@ -61,6 +61,8 @@ Auf Android-Handys wird Ankerplatz über einen **internen Test bei Google Play**
 
 Schickst du uns Feedback per E-Mail, verwenden wir deine Nachricht nur zur Bearbeitung und löschen sie, wenn sie nicht mehr gebraucht wird.
 
+Wie du beim Test mitmachst, steht im [Info-PDF „Ankerplatz testen“](/assets/ankerplatz-testen.pdf).
+
 ## 7. Löschen
 
 Löschst du die App, werden alle Daten auf dem Gerät gelöscht. Einzelne Einträge und Aufnahmen kannst du in der App löschen. Exportierte Sicherungen löschst du dort, wo du sie gespeichert hast.
